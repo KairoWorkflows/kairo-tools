@@ -498,7 +498,7 @@ export function LlmApiCalculator({
               rel="sponsored noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
             >
-              Start Free on Make.com
+              {AFFILIATES.make.ctaLabel}
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

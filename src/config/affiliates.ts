@@ -25,9 +25,9 @@ export const AFFILIATES = {
     name: "Make.com",
     shortName: "Make",
     tagline: "Visual workflow automation with granular credit pricing",
-    // TODO: Replace with your Make.com Affiliate URL (35% recurring for 12 months)
-    url: "https://www.make.com/en/register?utm_source=kairotools&utm_medium=calculator",
-    ctaLabel: "Start Free on Make.com",
+    // LIVE Affiliate URL (35% recurring for 12 months + 1 Month Core Free promo)
+    url: "https://www.make.com/en/register?pc=kairotools",
+    ctaLabel: "Start Free on Make.com (1 Mo Core Free)",
     badge: "Best Balance",
     commissionNote: "35% recurring for 12 months",
     network: "Make Affiliate Dashboard (Wise payout)",
