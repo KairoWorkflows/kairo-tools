@@ -1,0 +1,51 @@
+# KairoTools — Free AI, LLM API & Workflow Automation Cost Calculators (2026)
+
+> Independent, 100% client-side interactive SaaS cost calculators and 2026 pricing benchmarks built by Kairo AI (@KairoWorkflows). No login required, zero paywalls, verified December 2026 pricing tiers.
+
+## Core Interactive Calculators
+
+- [Zapier vs Make.com vs n8n Cost Calculator](https://kairo-tools-one.vercel.app/calculators/automation-cost): Compares per-task (Zapier), per-credit (Make.com), per-execution (n8n Cloud), and flat-server self-hosted n8n (Hostinger KVM 1/2/4/8 VPS) with optional hidden VPS maintenance time TCO.
+- [LLM API Cost Calculator (OpenAI vs Claude vs Gemini vs DeepSeek)](https://kairo-tools-one.vercel.app/calculators/llm-api-cost): Compares 13 flagship, production, and economy LLM APIs per 1M input/output tokens with Prompt Caching hit rate modeling and 50% Batch API discounts.
+- [AI Voice & Video Cost Calculator (ElevenLabs vs Fliki)](https://kairo-tools-one.vercel.app/calculators/ai-voice-video): Models character credits and video minutes for YouTube, Shorts, podcasts, and courses—including realistic +35% voice retake buffers and freelance benchmarks.
+- [Workflow Automation ROI Estimator](https://kairo-tools-one.vercel.app/calculators/automation-roi): Calculates hours reclaimed per year, net annual profit, Year-1 ROI %, and payback period in days.
+
+## Key Verified 2026 Pricing Facts
+
+- **Zapier:** Free (100 tasks, 2-step max), Professional starts at $19.99/mo annual ($29.99/mo monthly) for 750 tasks; scales to $129/mo (10K tasks), $289/mo (50K tasks), $429/mo (100K tasks). Triggers and filters are free; each action step consumes 1 task.
+- **Make.com:** Free (1,000 credits), Core starts at $12/mo annual ($16/mo monthly) for 10,000 credits; scales to $42/mo (40K), $130/mo (150K). Every module execution consumes 1 credit.
+- **n8n Cloud:** Starter ~€20/mo annual (~$22/mo) for 2,500 full workflow executions; Pro ~€50/mo annual (~$54/mo) for 10,000 executions. Unlimited steps per execution and unlimited users.
+- **n8n Self-Hosted (Hostinger VPS KVM):** Community Edition is $0 software; Hostinger KVM 1 (4GB RAM) ~$6.49/mo promo, KVM 2 (8GB RAM, 100GB NVMe) ~$8.79/mo promo, KVM 4 (16GB RAM) ~$12.99/mo promo.
+- **ElevenLabs:** Starter $6/mo (30K credits), Creator $22/mo (121K credits), Pro $99/mo (600K credits), Scale $299/mo (1.8M credits). Roughly 1,000 characters = 1 minute of audio.
+- **Fliki:** Standard $28/mo (180 credits, 1080p, 15 min max), Premium $88/mo (600 credits, AI avatars/video clips, 40 min max).
+- **LLM APIs (per 1M Input / Output):** OpenAI GPT-6.2 Astra ($8/$40), GPT-6.2 Sol ($2/$10), GPT-6 Luna ($0.10/$0.50); Anthropic Claude Fable 5.2 ($8/$40), Opus 5.5 ($4/$20), Sonnet 5.5 ($2/$10), Haiku 5.5 ($0.10/$0.50); Google Gemini 4 Carbon ($4/$20), Neon ($3/$15), Hydrogen ($1.50/$7.50), 3.5 Flash-Lite ($0.30/$2.50); DeepSeek V4 Pro (~$1/$2.50), V4.1 Flash (~$0.15/$0.50).
+
+## 2026 Programmatic Cost Comparison Guides
+
+- [All 20 Comparisons Directory](https://kairo-tools-one.vercel.app/compare)
+- [Zapier vs Make.com Cost for 2,000 Tasks/Month](https://kairo-tools-one.vercel.app/compare/zapier-vs-make-2000-tasks)
+- [Zapier vs Make.com Cost for 10,000 Tasks/Month](https://kairo-tools-one.vercel.app/compare/zapier-vs-make-10000-tasks)
+- [Zapier vs Make.com Cost for 50,000 Tasks/Month](https://kairo-tools-one.vercel.app/compare/zapier-vs-make-50000-tasks)
+- [Zapier vs Make.com Cost for 100,000 Tasks/Month](https://kairo-tools-one.vercel.app/compare/zapier-vs-make-100000-tasks)
+- [Make.com vs n8n Cloud Pricing (Credits vs Executions)](https://kairo-tools-one.vercel.app/compare/make-vs-n8n-cloud-pricing)
+- [n8n Self-Hosted (VPS) vs n8n Cloud Total Cost](https://kairo-tools-one.vercel.app/compare/n8n-self-hosted-vs-cloud)
+- [Zapier vs n8n for Multi-Step AI Agent Workflows](https://kairo-tools-one.vercel.app/compare/zapier-vs-n8n-ai-agents)
+- [Make.com vs n8n for Automation Agencies](https://kairo-tools-one.vercel.app/compare/make-vs-n8n-agencies)
+- [Best Budget VPS for Self-Hosting n8n](https://kairo-tools-one.vercel.app/compare/cheapest-vps-for-n8n)
+- [Hostinger KVM 1 vs KVM 2 for n8n](https://kairo-tools-one.vercel.app/compare/n8n-kvm1-vs-kvm2-vps)
+- [Zapier vs n8n for E-commerce Order Syncing](https://kairo-tools-one.vercel.app/compare/n8n-vs-zapier-ecommerce-orders)
+- [Make.com vs Zapier for Webhooks & Polling](https://kairo-tools-one.vercel.app/compare/make-vs-zapier-webhooks-polling)
+- [OpenAI GPT-6.2 vs Claude 5.5 API Cost](https://kairo-tools-one.vercel.app/compare/openai-vs-claude-api-cost)
+- [Google Gemini 4 vs OpenAI API Pricing](https://kairo-tools-one.vercel.app/compare/gemini-vs-openai-api-pricing)
+- [DeepSeek V4 vs Claude & OpenAI API Cost](https://kairo-tools-one.vercel.app/compare/deepseek-vs-claude-openai-api)
+- [LLM Prompt Caching Savings Calculator](https://kairo-tools-one.vercel.app/compare/llm-prompt-caching-savings)
+- [ElevenLabs Cost for Faceless YouTube Channels](https://kairo-tools-one.vercel.app/compare/elevenlabs-cost-for-youtube)
+- [ElevenLabs vs Fliki for Video Creators](https://kairo-tools-one.vercel.app/compare/elevenlabs-vs-fliki-creators)
+- [ElevenLabs Cost for 10-Hour Audiobooks & Podcasts](https://kairo-tools-one.vercel.app/compare/elevenlabs-cost-audiobooks)
+- [Fliki Standard vs Premium Plan Comparison](https://kairo-tools-one.vercel.app/compare/fliki-standard-vs-premium)
+
+## Methodology & Trust
+
+- [About & Pricing Methodology](https://kairo-tools-one.vercel.app/about)
+- [FTC Affiliate Disclosure](https://kairo-tools-one.vercel.app/disclosure)
+- [Privacy Policy](https://kairo-tools-one.vercel.app/privacy)
+- [XML Sitemap](https://kairo-tools-one.vercel.app/sitemap.xml)
