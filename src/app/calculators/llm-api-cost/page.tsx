@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AffiliateDisclosureBar } from "@/components/AffiliateDisclosureBar";
 import { LlmApiCalculator } from "@/components/LlmApiCalculator";
-import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "LLM API Cost Calculator (2026): OpenAI vs Claude vs Gemini vs DeepSeek",
@@ -48,22 +47,18 @@ export default function LlmApiCostPage() {
       />
       <AffiliateDisclosureBar />
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
-            Token Pricing Verified {SITE_CONFIG.lastPricingAudit}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="max-w-2xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             LLM API Cost Calculator: OpenAI vs Claude vs Gemini vs DeepSeek
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Model your true monthly token bill across 13 flagship, production, and
-            economy LLMs—with live controls for prompt caching hit rates and 50% Batch
-            API savings.
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+            Model monthly token spend across 13 flagship, production, and economy LLMs
+            with live controls for prompt caching hit rates and 50% Batch API discounts.
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           <LlmApiCalculator />
         </div>
 

@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { AffiliateDisclosureBar } from "@/components/AffiliateDisclosureBar";
 import { AutomationCalculator } from "@/components/AutomationCalculator";
 import { COMPARISON_GUIDES } from "@/data/comparisons";
-import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Zapier vs Make.com vs n8n Cost Calculator (2026 Pricing)",
@@ -49,22 +48,18 @@ export default function AutomationCostPage() {
       />
       <AffiliateDisclosureBar />
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-            Updated {SITE_CONFIG.lastPricingAudit}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="max-w-2xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             Zapier vs Make.com vs n8n Cost Calculator
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Stop guessing how billing units translate into real monthly invoices. Adjust
-            your monthly runs, workflow complexity, and optional VPS maintenance hours
-            below to see exact 2026 totals across all four architectures.
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+            Adjust monthly runs, workflow complexity, and optional VPS maintenance hours
+            to compare real 2026 totals across all four architectures.
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           <AutomationCalculator />
         </div>
 

@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { AffiliateDisclosureBar } from "@/components/AffiliateDisclosureBar";
 import { VoiceVideoCalculator } from "@/components/VoiceVideoCalculator";
 import { COMPARISON_GUIDES } from "@/data/comparisons";
-import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "ElevenLabs vs Fliki Cost Calculator (2026 YouTube & Creator Pricing)",
@@ -49,22 +48,18 @@ export default function AiVoiceVideoPage() {
       />
       <AffiliateDisclosureBar />
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-            Creator Stack Audit • {SITE_CONFIG.lastPricingAudit}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            AI Voice & Video Cost Calculator (ElevenLabs vs Fliki)
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="max-w-2xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            AI Voice &amp; Video Cost Calculator (ElevenLabs vs Fliki)
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Estimate exact character credits, video minutes, and monthly tier pricing for
-            YouTube channels, Shorts, podcasts, and online courses—factoring in real-world
-            retakes.
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+            Estimate character credits, video minutes, and monthly tier pricing for
+            YouTube, Shorts, podcasts, and courses—including realistic retake buffers.
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           <VoiceVideoCalculator />
         </div>
 

@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calculator, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { SITE_CONFIG } from "@/config/site";
 
 const NAV_ITEMS = [
-  { href: "/calculators/automation-cost", label: "Automation Cost" },
-  { href: "/calculators/llm-api-cost", label: "LLM API Cost" },
-  { href: "/calculators/ai-voice-video", label: "AI Voice & Video" },
+  { href: "/calculators/automation-cost", label: "Automation" },
+  { href: "/calculators/llm-api-cost", label: "LLM API" },
+  { href: "/calculators/ai-voice-video", label: "Voice & Video" },
   { href: "/calculators/automation-roi", label: "ROI" },
   { href: "/compare", label: "Comparisons" },
 ];
@@ -19,20 +19,18 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950 text-white shadow-sm transition-transform group-hover:scale-105">
-            <Calculator className="h-4 w-4" />
+    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-950 font-mono text-xs font-bold tracking-tighter text-white">
+            K.
           </span>
-          <div className="flex flex-col">
-            <span className="text-base font-bold tracking-tight text-slate-950 leading-none">
-              {SITE_CONFIG.name}
-            </span>
-            <span className="mt-0.5 text-[11px] font-medium text-slate-500 leading-none">
-              by {SITE_CONFIG.brandParent}
-            </span>
-          </div>
+          <span className="text-sm font-semibold tracking-tight text-zinc-950">
+            {SITE_CONFIG.name}
+          </span>
+          <span className="hidden rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-500 sm:inline">
+            2026
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -45,10 +43,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${
                   active
-                    ? "bg-slate-100 text-slate-950"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                    ? "bg-zinc-100 text-zinc-950"
+                    : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950"
                 }`}
               >
                 {item.label}
@@ -58,14 +56,20 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <Link
+            href="/about"
+            className="text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+          >
+            Methodology
+          </Link>
           <a
             href={SITE_CONFIG.twitterUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-950"
+            className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950"
           >
             {SITE_CONFIG.twitterHandle}
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3 w-3 text-zinc-400" />
           </a>
         </div>
 
@@ -73,36 +77,34 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 md:hidden"
+          className="inline-flex items-center justify-center rounded-md border border-zinc-200 p-1.5 text-zinc-700 hover:bg-zinc-50 md:hidden"
           aria-label="Toggle navigation"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </div>
 
       {/* Mobile nav */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-zinc-200 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                className="rounded-md px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950"
               >
                 {item.label}
               </Link>
             ))}
-            <a
-              href={SITE_CONFIG.twitterUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-950 px-3 py-2.5 text-sm font-semibold text-white"
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-md px-3 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950"
             >
-              Follow {SITE_CONFIG.twitterHandle}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+              Methodology
+            </Link>
           </div>
         </div>
       )}

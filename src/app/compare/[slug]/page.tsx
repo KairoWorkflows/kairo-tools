@@ -181,34 +181,34 @@ export default async function ComparisonDetailPage({
         </section>
 
         {/* Verdict & Affiliate CTAs */}
-        <section className="mt-8 rounded-2xl border border-slate-900 bg-slate-950 p-6 text-white sm:p-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+        <section className="mt-8 rounded-xl border border-zinc-950 bg-white p-6 sm:p-7">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
             Bottom-Line Verdict
           </span>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight">
+          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-zinc-950">
             {guide.verdictTitle}
           </h2>
-          <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-300">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600">
             {guide.verdictBody}
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-2.5">
             <a
               href={primaryPartner.url}
               target="_blank"
               rel="sponsored noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-400"
+              className="inline-flex items-center gap-1.5 rounded-md bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
             >
               {primaryPartner.ctaLabel}
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href={secondaryPartner.url}
               target="_blank"
               rel="sponsored noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-50"
             >
               {secondaryPartner.ctaLabel}
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </section>

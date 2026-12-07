@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Check, Mic, Sparkles, Video } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { AFFILIATES } from "@/config/affiliates";
 import {
   calculateVoiceVideoCosts,
@@ -20,38 +20,14 @@ interface VoiceVideoCalculatorProps {
 const FORMAT_OPTIONS: Array<{
   id: MediaFormat;
   label: string;
-  desc: string;
+  meta: string;
   defaultVideos: number;
   defaultMinutes: number;
 }> = [
-  {
-    id: "youtube",
-    label: "Faceless YouTube",
-    desc: "Long-form 8-15 min videos",
-    defaultVideos: 12,
-    defaultMinutes: 10,
-  },
-  {
-    id: "shorts",
-    label: "Shorts / Reels / TikTok",
-    desc: "Daily 1-2 min vertical clips",
-    defaultVideos: 30,
-    defaultMinutes: 1.5,
-  },
-  {
-    id: "podcast",
-    label: "Podcast / Audiobook",
-    desc: "Voice-first narration",
-    defaultVideos: 8,
-    defaultMinutes: 25,
-  },
-  {
-    id: "course",
-    label: "Course / Explainer",
-    desc: "Tutorials & SaaS demos",
-    defaultVideos: 15,
-    defaultMinutes: 6,
-  },
+  { id: "youtube", label: "YouTube", meta: "12 × 10m", defaultVideos: 12, defaultMinutes: 10 },
+  { id: "shorts", label: "Shorts / Reels", meta: "30 × 1.5m", defaultVideos: 30, defaultMinutes: 1.5 },
+  { id: "podcast", label: "Podcast / Book", meta: "8 × 25m", defaultVideos: 8, defaultMinutes: 25 },
+  { id: "course", label: "Course", meta: "15 × 6m", defaultVideos: 15, defaultMinutes: 6 },
 ];
 
 export function VoiceVideoCalculator({
@@ -80,58 +56,32 @@ export function VoiceVideoCalculator({
   );
 
   return (
-    <div className="space-y-6">
-      {/* Control Panel */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 lg:flex-row lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Content Format
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {FORMAT_OPTIONS.map((opt) => {
-                const active = format === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => {
-                      setFormat(opt.id);
-                      setVideosPerMonth(opt.defaultVideos);
-                      setAvgMinutes(opt.defaultMinutes);
-                    }}
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
-                      active
-                        ? "border-slate-950 bg-slate-950 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-slate-50 p-1 lg:self-center">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
+      {/* LEFT: Production Inputs */}
+      <div className="rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-5">
+        <div className="flex items-center justify-between border-b border-zinc-100 pb-3.5">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            Monthly Output
+          </span>
+          <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 text-[11px] font-medium">
             <button
               type="button"
               onClick={() => setBilling("annual")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              className={`rounded px-2.5 py-1 transition-colors ${
                 billing === "annual"
-                  ? "bg-white text-slate-950 shadow-xs"
-                  : "text-slate-600 hover:text-slate-950"
+                  ? "bg-white text-zinc-950 shadow-2xs"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
-              Annual <span className="ml-1 text-emerald-600">2 Mos Free</span>
+              Annual
             </button>
             <button
               type="button"
               onClick={() => setBilling("monthly")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              className={`rounded px-2.5 py-1 transition-colors ${
                 billing === "monthly"
-                  ? "bg-white text-slate-950 shadow-xs"
-                  : "text-slate-600 hover:text-slate-950"
+                  ? "bg-white text-zinc-950 shadow-2xs"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
               Monthly
@@ -139,17 +89,44 @@ export function VoiceVideoCalculator({
           </div>
         </div>
 
-        <div className="mt-6 grid gap-7 md:grid-cols-3">
-          {/* Videos per month */}
-          <div>
-            <div className="flex items-baseline justify-between">
-              <label
-                htmlFor="videos-slider"
-                className="text-sm font-semibold text-slate-900"
+        <div className="mt-4 grid grid-cols-2 gap-1.5">
+          {FORMAT_OPTIONS.map((opt) => {
+            const active = format === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setFormat(opt.id);
+                  setVideosPerMonth(opt.defaultVideos);
+                  setAvgMinutes(opt.defaultMinutes);
+                }}
+                className={`flex items-center justify-between rounded-md border px-2.5 py-1.5 text-left transition-colors ${
+                  active
+                    ? "border-zinc-950 bg-zinc-950 text-white"
+                    : "border-zinc-200 bg-zinc-50/70 text-zinc-700 hover:border-zinc-300"
+                }`}
               >
-                Videos / Episodes per Month
+                <span className="text-xs font-medium">{opt.label}</span>
+                <span
+                  className={`font-mono text-[10px] tabular-nums ${
+                    active ? "text-zinc-300" : "text-zinc-400"
+                  }`}
+                >
+                  {opt.meta}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 space-y-4">
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs">
+              <label htmlFor="videos-slider" className="font-medium text-zinc-700">
+                Videos / episodes per month
               </label>
-              <span className="font-mono text-sm font-bold text-slate-950 tabular-nums">
+              <span className="font-mono font-semibold text-zinc-950 tabular-nums">
                 {videosPerMonth}
               </span>
             </div>
@@ -161,26 +138,16 @@ export function VoiceVideoCalculator({
               step={1}
               value={videosPerMonth}
               onChange={(e) => setVideosPerMonth(Number(e.target.value))}
-              className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-slate-950"
+              className="w-full"
             />
-            <div className="mt-1.5 flex justify-between text-[11px] text-slate-400">
-              <span>1/mo</span>
-              <span>15/mo</span>
-              <span>30/mo</span>
-              <span>60/mo</span>
-            </div>
           </div>
 
-          {/* Avg minutes */}
-          <div>
-            <div className="flex items-baseline justify-between">
-              <label
-                htmlFor="minutes-slider"
-                className="text-sm font-semibold text-slate-900"
-              >
-                Avg. Length (Minutes)
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs">
+              <label htmlFor="minutes-slider" className="font-medium text-zinc-700">
+                Average length (minutes)
               </label>
-              <span className="font-mono text-sm font-bold text-slate-950 tabular-nums">
+              <span className="font-mono font-semibold text-zinc-950 tabular-nums">
                 {avgMinutes} min
               </span>
             </div>
@@ -192,26 +159,16 @@ export function VoiceVideoCalculator({
               step={0.5}
               value={avgMinutes}
               onChange={(e) => setAvgMinutes(Number(e.target.value))}
-              className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-slate-950"
+              className="w-full"
             />
-            <div className="mt-1.5 flex justify-between text-[11px] text-slate-400">
-              <span>1m</span>
-              <span>10m</span>
-              <span>25m</span>
-              <span>45m</span>
-            </div>
           </div>
 
-          {/* Retake Buffer */}
-          <div>
-            <div className="flex items-baseline justify-between">
-              <label
-                htmlFor="retake-slider"
-                className="text-sm font-semibold text-slate-900"
-              >
-                Retake / Regen Buffer
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs">
+              <label htmlFor="retake-slider" className="font-medium text-zinc-700">
+                Retake / regeneration buffer
               </label>
-              <span className="font-mono text-sm font-bold text-slate-950 tabular-nums">
+              <span className="font-mono font-semibold text-zinc-950 tabular-nums">
                 +{Math.round((retakeMultiplier - 1) * 100)}%
               </span>
             </div>
@@ -223,166 +180,122 @@ export function VoiceVideoCalculator({
               step={0.05}
               value={retakeMultiplier}
               onChange={(e) => setRetakeMultiplier(Number(e.target.value))}
-              className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-slate-950"
+              className="w-full"
             />
-            <div className="mt-1.5 flex justify-between text-[11px] text-slate-400">
-              <span>0% (Perfect)</span>
-              <span>+35% (Realistic)</span>
-              <span>+100%</span>
-            </div>
           </div>
         </div>
 
-        {/* Summary metric strip */}
-        <div className="mt-6 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
+        {/* Computed Volumes */}
+        <div className="mt-5 grid grid-cols-3 gap-2 border-t border-zinc-100 pt-4 font-mono text-[11px] tabular-nums">
           <div>
-            <p className="text-[11px] font-medium text-slate-500">
-              Finished Output / Month
-            </p>
-            <p className="mt-0.5 font-mono text-lg font-bold text-slate-950 tabular-nums">
-              {output.finishedMinutesPerMonth.toLocaleString()} mins
-            </p>
+            <span className="block text-zinc-400">FINISHED</span>
+            <strong className="text-zinc-950">
+              {output.finishedMinutesPerMonth}m
+            </strong>
           </div>
           <div>
-            <p className="text-[11px] font-medium text-slate-500">
-              Billable Minutes (incl. retakes)
-            </p>
-            <p className="mt-0.5 font-mono text-lg font-bold text-slate-950 tabular-nums">
-              {output.billableMinutesPerMonth.toLocaleString()} mins
-            </p>
+            <span className="block text-zinc-400">BILLABLE</span>
+            <strong className="text-zinc-950">
+              {output.billableMinutesPerMonth}m
+            </strong>
           </div>
           <div>
-            <p className="text-[11px] font-medium text-slate-500">
-              Estimated ElevenLabs Credits
-            </p>
-            <p className="mt-0.5 font-mono text-lg font-bold text-slate-950 tabular-nums">
-              {output.estimatedCharactersPerMonth.toLocaleString()} chars
-            </p>
+            <span className="block text-zinc-400">CREDITS</span>
+            <strong className="text-zinc-950">
+              {Math.round(output.estimatedCharactersPerMonth / 1000)}K
+            </strong>
           </div>
         </div>
       </div>
 
-      {/* Savings Callout */}
-      <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50/40 p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-              <Sparkles className="h-3 w-3" />
-              AI Production Advantage
+      {/* RIGHT: Comparison Ledger */}
+      <div className="rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-7">
+        <div className="border-b border-zinc-100 pb-4">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+            Savings vs Freelance Production
+          </p>
+          <p className="mt-1 text-xl font-bold tracking-tight text-zinc-950">
+            Save{" "}
+            <span className="font-mono text-emerald-700 tabular-nums">
+              ${output.monthlySavingsVsHuman.toLocaleString()}/mo
+            </span>{" "}
+            <span className="font-mono text-sm font-normal text-zinc-400 tabular-nums">
+              (${output.annualSavingsVsHuman.toLocaleString()}/yr)
             </span>
-            <p className="mt-1.5 text-lg font-bold text-slate-950">
-              Save{" "}
-              <span className="font-mono text-emerald-700 tabular-nums">
-                ${output.monthlySavingsVsHuman.toLocaleString()}/month
-              </span>{" "}
-              (${output.annualSavingsVsHuman.toLocaleString()}/year) vs freelance production
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <a
-              href={AFFILIATES.elevenlabs.url}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
-            >
-              Try ElevenLabs Free
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={AFFILIATES.fliki.url}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-            >
-              Try Fliki Free
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
+          </p>
         </div>
-      </div>
 
-      {/* 3 Option Cards */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        {output.options.map((opt) => {
-          const isHuman = opt.id === "human";
-          const partner = !isHuman ? AFFILIATES[opt.id as "elevenlabs" | "fliki"] : null;
-          return (
-            <div
-              key={opt.id}
-              className={`flex flex-col justify-between rounded-2xl border p-5 ${
-                opt.isRecommended
-                  ? "border-emerald-300 bg-white ring-1 ring-emerald-200"
-                  : isHuman
-                  ? "border-slate-200 bg-slate-50/70"
-                  : "border-slate-200 bg-white"
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
+        <div className="mt-4 space-y-3">
+          {output.options.map((opt) => {
+            const isHuman = opt.id === "human";
+            const partner = !isHuman
+              ? AFFILIATES[opt.id as "elevenlabs" | "fliki"]
+              : null;
+            return (
+              <div
+                key={opt.id}
+                className={`rounded-lg border p-4 ${
+                  opt.isRecommended
+                    ? "border-emerald-200 bg-emerald-50/25"
+                    : isHuman
+                    ? "border-zinc-200 bg-zinc-50/60"
+                    : "border-zinc-200 bg-white"
+                }`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <div className="flex items-center gap-1.5">
-                      {opt.id === "elevenlabs" && (
-                        <Mic className="h-4 w-4 text-slate-700" />
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-zinc-950">
+                        {opt.name}
+                      </h3>
+                      {opt.isRecommended && (
+                        <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
+                          RECOMMENDED
+                        </span>
                       )}
-                      {opt.id === "fliki" && (
-                        <Video className="h-4 w-4 text-slate-700" />
-                      )}
-                      <h3 className="text-base font-bold text-slate-950">{opt.name}</h3>
                     </div>
-                    <p className="mt-1 text-xs text-slate-500">{opt.planName}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
+                      {opt.planName} · {opt.includedCapacity}
+                    </p>
                   </div>
-                  {opt.isRecommended && (
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                      Recommended
-                    </span>
-                  )}
+
+                  <div className="text-right font-mono tabular-nums">
+                    <div className="text-lg font-bold text-zinc-950">
+                      ${opt.monthlyCost.toLocaleString()}
+                      <span className="text-xs font-normal text-zinc-400">/mo</span>
+                    </div>
+                    <div className="text-[11px] text-zinc-500">
+                      ${opt.costPerFinishedMin}/min · ${opt.annualCost.toLocaleString()}/yr
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-4 flex items-baseline gap-1.5">
-                  <span className="font-mono text-3xl font-extrabold text-slate-950 tabular-nums">
-                    ${opt.monthlyCost.toLocaleString()}
-                  </span>
-                  <span className="text-xs text-slate-500">/mo</span>
-                  <span className="ml-auto font-mono text-xs font-semibold text-slate-600 tabular-nums">
-                    ${opt.costPerFinishedMin}/min
-                  </span>
-                </div>
-
-                <p className="mt-1 font-mono text-xs text-slate-400 tabular-nums">
-                  ${opt.annualCost.toLocaleString()} / year • {opt.includedCapacity}
+                <p className="mt-2.5 text-xs text-zinc-600">
+                  <strong className="text-zinc-900">Best for:</strong> {opt.bestFor}.{" "}
+                  <span className="text-zinc-500">{opt.notes}</span>
                 </p>
 
-                <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
-                  <p className="flex items-start gap-1.5">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                    <span>
-                      <strong className="text-slate-900">Best for:</strong> {opt.bestFor}
-                    </span>
-                  </p>
-                  <p className="leading-relaxed text-slate-500">{opt.notes}</p>
-                </div>
+                {partner && (
+                  <div className="mt-3 flex justify-end">
+                    <a
+                      href={partner.url}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        opt.isRecommended
+                          ? "bg-zinc-950 text-white hover:bg-zinc-800"
+                          : "border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50"
+                      }`}
+                    >
+                      {partner.ctaLabel}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                )}
               </div>
-
-              {partner && (
-                <div className="mt-5 pt-2">
-                  <a
-                    href={partner.url}
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                    className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
-                      opt.isRecommended
-                        ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                        : "bg-slate-950 text-white hover:bg-slate-800"
-                    }`}
-                  >
-                    {partner.ctaLabel}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
-              )}
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -14,21 +14,18 @@ export default function AutomationRoiPage() {
   return (
     <>
       <AffiliateDisclosureBar />
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="max-w-3xl">
-          <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
-            Business Case Builder
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            Workflow Automation ROI & Payback Calculator
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="max-w-2xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            Workflow Automation ROI &amp; Payback Calculator
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Pitching an automation project to your boss, client, or co-founder? Model
-            reclaimed team hours, one-time build labor, and exact payback days below.
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+            Model reclaimed team hours, one-time build labor, net annual savings, and
+            exact payback period in days.
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           <RoiCalculator />
         </div>
 
